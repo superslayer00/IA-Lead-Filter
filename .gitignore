@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels
+venv/
+env/
+.env
+
+# MacOS
+.DS_Store
+
+# Fichiers de données générés (on ne veut pas versionner le résultat du test)
+resultats_lead_filter.xlsx

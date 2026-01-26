@@ -1,0 +1,37 @@
+[
+    {
+        "id": 1,
+        "client": "Jean Dupont",
+        "email": "jean.dupont@email.com",
+        "message": "Bonjour, je n'arrive pas à me connecter à mon compte depuis ce matin. C'est très urgent car je dois valider une commande avant midi !",
+        "date": "2023-10-25T09:00:00"
+    },
+    {
+        "id": 2,
+        "client": "Sophie Martin",
+        "email": "sophie.m@email.com",
+        "message": "J'aimerais avoir plus d'informations sur vos tarifs pour l'offre Pro. Merci.",
+        "date": "2023-10-25T10:15:00"
+    },
+    {
+        "id": 3,
+        "client": "Lucas Bernard",
+        "email": "lucas.b@email.com",
+        "message": "Votre service est catastrophique. Ça fait trois fois que je vous contacte sans réponse. Je vais résilier mon abonnement.",
+        "date": "2023-10-25T11:30:00"
+    },
+    {
+        "id": 4,
+        "client": "Emma Petit",
+        "email": "emma.p@email.com",
+        "message": "Juste pour vous dire que la nouvelle fonctionnalité est top ! Bravo à l'équipe.",
+        "date": "2023-10-25T14:45:00"
+    },
+    {
+        "id": 5,
+        "client": "Thomas Durand",
+        "email": "t.durand@email.com",
+        "message": "J'ai un bug sur la page de facturation, erreur 404 quand je clique sur télécharger.",
+        "date": "2023-10-25T16:20:00"
+    }
+]
