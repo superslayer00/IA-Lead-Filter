@@ -1,58 +1,82 @@
-# 🚀 IA-Lead-Filter (POC)
+# IA-Lead-Filter
 
-**Automatisaton du Support Client par l'Intelligence Artificielle.**
+Script Python qui lit des messages clients, repère leur sentiment et leur niveau d'urgence avec l'API OpenAI, puis range le résultat dans un fichier Excel. Pensé pour alimenter un workflow n8n ou Make.
 
-Ce projet est une **Proof of Concept (POC)** démontrant comment une IA peut pré-traiter les messages clients pour aider les équipes de support à prioriser les urgences.
+## Fonctionnement
 
-## 🎯 Objectif
-Analyser automatiquement une liste de messages clients entrants pour :
-1. **Détecter le sentiment** (Positif, Neutre, Négatif).
-2. **Évaluer l'urgence** (Haute, Moyenne, Faible).
-3. **Expliquer la raison** de cette classification.
+1. Le script lit une liste de messages dans un fichier JSON.
+2. Pour chaque message, il demande à l'API OpenAI (`gpt-4o-mini`) une réponse JSON avec trois informations : le sentiment (Positif, Neutre ou Négatif), l'urgence (Faible, Moyenne ou Haute) et une courte raison en français.
+3. Les lignes sont triées par urgence : Haute, Moyenne, Faible, puis les analyses impossibles.
+4. Le résultat est écrit dans un fichier Excel : en-tête en gras, premiere ligne figée, filtres actifs, colonnes ajustées et couleur de fond selon l'urgence (rouge clair pour Haute, jaune clair pour Moyenne, vert clair pour Faible).
 
-Idéal pour être intégré ensuite dans un workflow **Make (Integromat)** ou **n8n**.
+Si l'appel à l'API échoue pour un message, le script continue : la ligne est marquée « Inconnu » avec la raison « Analyse impossible ».
 
-## 📂 Structure du projet
-- `main.py` : Le cerveau du projet. Lit les données, interroge l'IA, et sauvegarde le résultat.
-- `donnees_test.json` : Fichier simulant des emails ou messages reçus (tickets support).
-- `resultats_lead_filter.xlsx` : (Généré) Le fichier Excel final avec les colonnes d'analyse ajoutées.
+## Installation
 
-## 🛠️ Installation
+Python 3.9 ou plus récent est nécessaire.
 
-1. **Pré-requis** : Avoir Python installé.
-2. **Installer les librairies** :
-   Ouvrez votre terminal et exécutez :
-   ```bash
-   pip install requests pandas openpyxl
-   ```
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## 🚀 Utilisation
+## Clé API
 
-1. **Configurer la clé API** (Optionnel pour tester le flux, Requis pour l'IA) :
-   - Le script cherche une variable d'environnement `OPENAI_API_KEY`.
-   - Vous pouvez la définir temporairement dans votre terminal :
-     ```bash
-     # Mac/Linux
-     export OPENAI_API_KEY="sk-..."
-     
-     # Windows (Powershell)
-     $env:OPENAI_API_KEY="sk-..."
-     ```
-   - *Note : Si aucune clé n'est trouvée, le script fonctionnera en mode "simulation" et indiquera "Analyse non effectuée".*
+La clé n'est jamais écrite dans le code. Elle se lit dans la variable d'environnement `OPENAI_API_KEY` :
 
-2. **Lancer le script** :
-   ```bash
-   python main.py
-   ```
+```bash
+export OPENAI_API_KEY=sk-votre-cle
+```
 
-3. **Voir les résultats** :
-   Ouvrez le fichier `resultats_lead_filter.xlsx` créé dans le dossier.
+Sans clé, le script affiche un message clair et s'arrête.
 
-## 🔮 Et après ? (Intégration No-Code)
-Ce script Python est une brique logique. Dans un système de production réel (SaaS), cette logique serait remplacée ou encapsulée par des outils comme **n8n** ou **Make** :
-- **Trigger** : Nouveau mail reçu (Gmail/Outlook).
-- **Action HTTP** : Appel à l'API OpenAI (comme fait ici dans `analyser_message`).
-- **Action Table** : Ajouter une ligne dans Airtable ou Notion avec le tag "Urgent".
+## Utilisation
 
----
-*Projet réalisé à titre démonstratif pour un usage étudiant/académique.*
+```bash
+python main.py
+```
+
+Par défaut, le script lit `donnees_test.json` et écrit `resultats_lead_filter.xlsx`. On peut passer d'autres chemins en argument :
+
+```bash
+python main.py mes_messages.json resultats.xlsx
+```
+
+## Format du fichier d'entrée
+
+Une liste d'objets JSON :
+
+```json
+[
+  {
+    "id": 1,
+    "client": "Jean Dupont",
+    "email": "jean.dupont@email.com",
+    "message": "Je n'arrive pas à me connecter, c'est urgent.",
+    "date": "2026-10-25T09:00:00"
+  }
+]
+```
+
+## Colonnes du fichier Excel
+
+`id`, `client`, `email`, `date`, `message`, `sentiment`, `urgence`, `raison`.
+
+## Utilisation dans n8n ou Make
+
+Le script se lance comme une commande dans un nœud « Execute Command » (n8n) ou un module « Run script » (Make). Il suffit d'écrire le fichier JSON d'entrée, de lancer `python main.py entree.json sortie.xlsx`, puis de lire le fichier Excel produit.
+
+## Tests
+
+```bash
+python3 -m unittest -v
+```
+
+Les tests remplacent l'appel réseau par une réponse simulée : aucune clé API n'est nécessaire.
+
+## Limites
+
+- Chaque message envoyé à l'API est facturé. Avec `gpt-4o-mini`, le coût reste faible.
+- Les réponses de l'IA restent des propositions : elles sont à relire avant d'être utilisées.
+- Le tri par urgence se fait sur le texte, sans tenir compte de l'ancienneté du message.
