@@ -7,7 +7,7 @@ Script Python qui lit des messages clients, repère leur sentiment et leur nivea
 1. Le script lit une liste de messages dans un fichier JSON.
 2. Pour chaque message, il demande à l'API OpenAI (`gpt-4o-mini`) une réponse JSON avec trois informations : le sentiment (Positif, Neutre ou Négatif), l'urgence (Faible, Moyenne ou Haute) et une courte raison en français.
 3. Les lignes sont triées par urgence : Haute, Moyenne, Faible, puis les analyses impossibles.
-4. Le résultat est écrit dans un fichier Excel : en-tête en gras, premiere ligne figée, filtres actifs, colonnes ajustées et couleur de fond selon l'urgence (rouge clair pour Haute, jaune clair pour Moyenne, vert clair pour Faible).
+4. Le résultat est écrit dans un fichier Excel : en-tête en gras, première ligne figée, filtres actifs, colonnes ajustées et couleur de fond selon l'urgence (rouge clair pour Haute, jaune clair pour Moyenne, vert clair pour Faible).
 
 Si l'appel à l'API échoue pour un message, le script continue : la ligne est marquée « Inconnu » avec la raison « Analyse impossible ».
 

@@ -92,6 +92,7 @@ def analyser_message(texte, cle_api):
                 {"role": "user", "content": texte},
             ],
             "temperature": 0.2,
+            "response_format": {"type": "json_object"},
         },
         timeout=20,
     )
